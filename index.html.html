@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KDKMP Samban Bawen — Kebutuhan Pokok Rumah Tangga Berkualitas</title>
+  <meta name="description" content="Belanja kebutuhan pokok rumah tangga segar, harga terjangkau, bisa ecer & grosir di KDKMP Samban Bawen. Pesan cepat langsung via WhatsApp." />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --red-primary: #D32F2F;
+      --red-dark: #B71C1C;
+      --red-soft: #FEF2F2;
+      --red-border: #FECACA;
+      --white: #FFFFFF;
+      --bg-light: #FAFAFA;
+      --text-dark: #1F2937;
+      --text-muted: #6B7280;
+      --border-color: #E5E7EB;
+      --green-wa: #16A34A;
+      --green-wa-dark: #15803D;
+      --amber-warm: #F59E0B;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.08);
+      --shadow-lg: 0 16px 36px rgba(17, 24, 39, 0.14);
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--white);
+      color: var(--text-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px; /* Ruang aman untuk floating cart bar */
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--red-primary), var(--red-dark));
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 10px rgba(211, 47, 47, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--red-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--red-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--white);
+      color: var(--text-dark);
+      transition: all 0.2s;
+    }
+
+    .cart-btn:hover {
+      border-color: var(--red-primary);
+      color: var(--red-primary);
+      background: var(--red-soft);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--red-primary);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--white);
+      transition: transform 0.2s;
+    }
+
+    .cart-badge.bump {
+      transform: scale(1.25);
+    }
+
+    .btn-chat-admin {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: var(--red-primary);
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-chat-admin:hover {
+      background: var(--red-dark);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+    }
+
+    .mobile-nav-panel {
+      display: none;
+      background: var(--white);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 20px 18px;
+    }
+
+    .mobile-nav-panel.open {
+      display: block;
+    }
+
+    .mobile-nav-panel a {
+      display: block;
+      padding: 10px 0;
+      font-weight: 600;
+      color: var(--text-dark);
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .mobile-nav-panel a:last-child {
+      border-bottom: none;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      background: linear-gradient(180deg, #FFF5F5 0%, #FFFFFF 100%);
+      padding: 48px 0 36px;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: var(--red-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: #111827;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--red-primary);
+    }
+
+    .hero-subtitle {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      background: var(--red-primary);
+      color: var(--white);
+      font-size: 0.96rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(211, 47, 47, 0.25);
+      transition: all 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--text-dark);
+      border: 1.5px solid var(--border-color);
+      font-size: 0.96rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--green-wa);
+      color: var(--green-wa-dark);
+      background: #F0FDF4;
+    }
+
+    .hero-visual {
+      background: var(--white);
+      border: 1px solid var(--red-border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--red-primary);
+      color: var(--white);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .highlight-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .highlight-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--red-soft);
+      color: var(--red-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .highlight-card h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .highlight-card p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* ================= SECTION GENERAL ================= */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-soft {
+      background: var(--bg-light);
+      border-top: 1px solid #F3F4F6;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 32px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--red-primary);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= KATALOG PRODUK ================= */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-tab {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--white);
+      border: 1.5px solid var(--border-color);
+      transition: all 0.2s;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--red-primary);
+      color: var(--red-primary);
+    }
+
+    .filter-tab.active {
+      background: var(--red-primary);
+      border-color: var(--red-primary);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(211, 47, 47, 0.25);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--red-border);
+    }
+
+    .product-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(145deg, #FFF7F7 0%, #FEF2F2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      border-bottom: 1px solid #F3F4F6;
+      overflow: hidden;
+    }
+
+    .product-thumb svg {
+      width: 72%;
+      height: 72%;
+      max-width: 150px;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.08));
+      transition: transform 0.25s ease;
+    }
+
+    .product-card:hover .product-thumb svg {
+      transform: scale(1.05);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: var(--red-primary);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(211, 47, 47, 0.25);
+    }
+
+    .product-badge.badge-baru {
+      background: #111827;
+    }
+
+    .product-badge.badge-hemat {
+      background: #D97706;
+    }
+
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .product-price {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--red-primary);
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .product-price span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .product-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-add-cart {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--red-primary);
+      color: var(--white);
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-add-cart:hover {
+      background: var(--red-dark);
+    }
+
+    .btn-add-cart:active {
+      transform: scale(0.98);
+    }
+
+    .btn-direct-wa {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--green-wa-dark);
+      border: 1.5px solid #BBF7D0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-direct-wa:hover {
+      background: #F0FDF4;
+      border-color: var(--green-wa);
+    }
+
+    /* ================= CARA PESAN & TESTIMONI ================= */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 48px;
+    }
+
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-number {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--red-primary);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .testi-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .testi-stars {
+      color: var(--amber-warm);
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+    }
+
+    .testi-quote {
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      font-style: italic;
+      line-height: 1.55;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #F3F4F6;
+    }
+
+    .testi-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      color: var(--red-primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .testi-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .testi-role {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= LOKASI & FOOTER ================= */
+    .contact-box {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--red-soft);
+      color: var(--red-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 2px;
+    }
+
+    .contact-item span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .contact-cta-card {
+      background: linear-gradient(145deg, var(--red-primary), var(--red-dark));
+      color: var(--white);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .contact-cta-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .contact-cta-card p {
+      font-size: 0.88rem;
+      opacity: 0.92;
+      margin-bottom: 18px;
+    }
+
+    .btn-white-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--red-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      transition: transform 0.15s;
+    }
+
+    .btn-white-wa:hover {
+      transform: translateY(-2px);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .social-pill:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 24px 0;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: var(--white);
+    }
+
+    /* ================= FLOATING CART BAR ================= */
+    .floating-cart-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translate(-50%, 120px);
+      width: calc(100% - 32px);
+      max-width: 560px;
+      z-index: 95;
+      background: #111827;
+      color: var(--white);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .floating-cart-bar.visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .floating-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .floating-info small {
+      font-size: 0.76rem;
+      color: #D1D5DB;
+    }
+
+    .floating-info strong {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .btn-open-cart {
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--red-primary);
+      color: var(--white);
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .btn-open-cart:hover {
+      background: var(--red-dark);
+    }
+
+    /* ================= CART DRAWER / MODAL ================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      background: var(--white);
+      z-index: 101;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-header h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .btn-close-drawer {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #F3F4F6;
+      color: var(--text-dark);
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-muted);
+    }
+
+    .cart-empty p {
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--bg-light);
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 2px;
+    }
+
+    .cart-item-price {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--red-primary);
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-dark);
+      display: grid;
+      place-items: center;
+    }
+
+    .qty-btn:hover {
+      background: var(--red-soft);
+      color: var(--red-primary);
+    }
+
+    .qty-value {
+      min-width: 26px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .checkout-form {
+      border-top: 1px dashed var(--border-color);
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .checkout-form h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-dark);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--red-primary);
+    }
+
+    .method-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .method-radio {
+      display: none;
+    }
+
+    .method-label {
+      padding: 10px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .method-radio:checked + .method-label {
+      border-color: var(--red-primary);
+      background: var(--red-soft);
+      color: var(--red-dark);
+    }
+
+    .drawer-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border-color);
+      background: var(--white);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .summary-row span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .summary-row strong {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--red-primary);
+    }
+
+    .btn-checkout-wa {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--green-wa);
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-checkout-wa:hover {
+      background: var(--green-wa-dark);
+    }
+
+    .btn-checkout-wa:disabled {
+      background: #9CA3AF;
+      cursor: not-allowed;
+    }
+
+    /* ================= TOAST NOTIFICATION ================= */
+    .toast {
+      position: fixed;
+      top: 84px;
+      right: 20px;
+      z-index: 120;
+      background: #111827;
+      color: var(--white);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-highlights,
+      .steps-grid,
+      .testi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .nav-links,
+      .btn-chat-admin span {
+        display: none;
+      }
+
+      .btn-chat-admin {
+        padding: 9px 11px;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 32px 0 28px;
+      }
+
+      /* Wajib 2 Kolom di HP */
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .product-thumb {
+        padding: 12px;
+      }
+
+      .product-body {
+        padding: 12px;
+      }
+
+      .product-title {
+        font-size: 0.9rem;
+      }
+
+      .product-desc {
+        font-size: 0.76rem;
+        margin-bottom: 8px;
+      }
+
+      .product-price {
+        font-size: 1.04rem;
+        margin-bottom: 10px;
+      }
+
+      .btn-add-cart,
+      .btn-direct-wa {
+        font-size: 0.76rem;
+        padding: 8px 6px;
+      }
+
+      .contact-box {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand">
+        <div class="brand-icon">KD</div>
+        <div class="brand-text">
+          KDKMP Samban Bawen
+          <span>Kebutuhan Pokok Rumah Tangga</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#katalog">Katalog</a></li>
+        <li><a href="#cara-pesan">Cara Pesan</a></li>
+        <li><a href="#kontak">Lokasi & Kontak</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="navCartBtn" aria-label="Buka Keranjang Pesanan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="navCartBadge">0</span>
+        </button>
+
+        <a
+          href="https://wa.me/6281234567890?text=Halo%20Admin%20KDKMP%20Samban%20Bawen%2C%20saya%20ingin%20tanya%20seputar%20produk%20kebutuhan%20pokok."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-chat-admin"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>Chat Admin</span>
+        </a>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu Navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-panel" id="mobileNavPanel">
+      <a href="#beranda" class="mobile-nav-link">Beranda</a>
+      <a href="#katalog" class="mobile-nav-link">Katalog Produk</a>
+      <a href="#cara-pesan" class="mobile-nav-link">Cara Pesan</a>
+      <a href="#kontak" class="mobile-nav-link">Lokasi & Kontak</a>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="hero" id="beranda">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-tag">
+            <span>●</span> Melayani Ecer & Grosir Warga Bawen & Sekitarnya
+          </div>
+          <h1>Sembako & Kebutuhan Dapur <span>Segar, Berkualitas, Harga Bersahabat</span></h1>
+          <p class="hero-subtitle">
+            Produk pilihan langsung dari sentra lokal Samban, dikemas rapi dan higienis untuk dapur rumah tangga maupun stok warung reseller Anda. Pilih belanjaan dan kirim pesanan ke WhatsApp dalam satu klik.
+          </p>
+          <div class="hero-cta">
+            <a href="#katalog" class="btn-primary">
+              Lihat Katalog Produk
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/6281234567890?text=Halo%20Admin%20KDKMP%20Samban%20Bawen%2C%20saya%20ingin%20tanya%20daftar%20harga%20dan%20ongkir."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary"
+            >
+              Tanya via WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-visual-badge">100% Terpercaya</div>
+          <!-- Ilustrasi Keranjang Sembako KDKMP -->
+          <svg viewBox="0 0 360 250" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="30" width="320" height="190" rx="18" fill="#FFF7F7"/>
+            <!-- Karung Beras -->
+            <rect x="52" y="70" width="84" height="114" rx="14" fill="#FFFFFF" stroke="#D32F2F" stroke-width="3"/>
+            <path d="M52 104H136" stroke="#FECACA" stroke-width="2"/>
+            <rect x="66" y="118" width="56" height="36" rx="8" fill="#FEF2F2"/>
+            <text x="94" y="140" text-anchor="middle" fill="#B71C1C" font-size="11" font-weight="800" font-family="sans-serif">BERAS 5KG</text>
+            <path d="M74 60C80 50 108 50 114 60L122 72H66L74 60Z" fill="#D32F2F"/>
+            <!-- Botol Minyak -->
+            <rect x="150" y="84" width="60" height="100" rx="12" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+            <rect x="168" y="64" width="24" height="20" rx="5" fill="#F59E0B"/>
+            <rect x="160" y="118" width="40" height="34" rx="6" fill="#FFFFFF"/>
+            <text x="180" y="139" text-anchor="middle" fill="#B45309" font-size="10" font-weight="800" font-family="sans-serif">MINYAK</text>
+            <!-- Karton Telur & Gula -->
+            <rect x="224" y="98" width="84" height="86" rx="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+            <circle cx="246" cy="126" r="11" fill="#FDBA74" stroke="#EA580C" stroke-width="2"/>
+            <circle cx="266" cy="126" r="11" fill="#FDBA74" stroke="#EA580C" stroke-width="2"/>
+            <circle cx="286" cy="126" r="11" fill="#FDBA74" stroke="#EA580C" stroke-width="2"/>
+            <rect x="236" y="148" width="60" height="22" rx="6" fill="#D32F2F"/>
+            <text x="266" y="163" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700" font-family="sans-serif">PAKET HEMAT</text>
+            <!-- Label bawah -->
+            <text x="180" y="206" text-anchor="middle" fill="#6B7280" font-size="11" font-weight="700" font-family="sans-serif">Stok Segar Setiap Hari • Siap Kirim dari Dusun Samban</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 3 Keunggulan Utama -->
+      <div class="hero-highlights">
+        <div class="highlight-card">
+          <div class="highlight-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3>Stok Segar Setiap Hari</h3>
+            <p>Bahan pokok dipilih langsung, bersih, timbangan jujur, dan kualitas terjaga.</p>
+          </div>
+        </div>
+
+        <div class="highlight-card">
+          <div class="highlight-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </div>
+          <div>
+            <h3>Bisa Kirim Kurir / Ambil di Toko</h3>
+            <p>Pengiriman cepat area Bawen & Semarang, atau ambil langsung ke lokasi.</p>
+          </div>
+        </div>
+
+        <div class="highlight-card">
+          <div class="highlight-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <div>
+            <h3>Harga Terjangkau & Bisa Grosir</h3>
+            <p>Cocok untuk belanja rumah tangga sekaligus kulakan warung/reseller.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KATALOG PRODUK INTERAKTIF ================= -->
+  <section class="section" id="katalog">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Katalog Produk</span>
+        <h2 class="section-title">Pilih Kebutuhan Rumah Tangga Anda</h2>
+        <p class="section-desc">Klik <strong>+ Tambah ke Keranjang</strong> untuk belanja beberapa produk sekaligus, atau klik <strong>Pesan Langsung</strong>.</p>
+      </div>
+
+      <!-- Tab Filter Kategori -->
+      <div class="filter-bar" role="tablist" aria-label="Filter Kategori Produk">
+        <button class="filter-tab active" data-category="Semua">Semua</button>
+        <button class="filter-tab" data-category="Terlaris">Terlaris</button>
+        <button class="filter-tab" data-category="Kemasan Reguler">Kemasan Reguler</button>
+        <button class="filter-tab" data-category="Paket Hemat">Paket Hemat</button>
+      </div>
+
+      <!-- Grid Produk (2 Kolom di HP, 3 Kolom di Desktop) -->
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= CARA PEMESANAN & TESTIMONI ================= -->
+  <section class="section section-soft" id="cara-pesan">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Belanja Praktis</span>
+        <h2 class="section-title">Cara Pemesanan Hanya 3 Langkah</h2>
+        <p class="section-desc">Tidak perlu daftar akun atau isi formulir panjang. Pesan langsung terhubung ke WhatsApp admin.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Pilih Produk di Katalog</h3>
+          <p>Pilih kategori, lalu tambahkan kebutuhan pokok yang Anda inginkan ke dalam keranjang belanja.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Klik Kirim ke WhatsApp</h3>
+          <p>Isi nama dan alamat pengiriman di panel keranjang, lalu klik tombol kirim agar rincian otomatis tersusun.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Konfirmasi Ongkir & Bayar</h3>
+          <p>Admin kami segera membalas dengan total ongkir/jadwal ambil, lalu barang siap diantar atau diambil.</p>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-bottom: 24px;">
+        <span class="section-eyebrow">Kata Pelanggan</span>
+        <h2 class="section-title">Dipercaya Warga & Reseller Lokal</h2>
+      </div>
+
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Berasnya pulen banget dan bersih. Tinggal klik di HP langsung nyambung ke WA admin, sore sudah diantar sampai rumah di Bawen."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">SR</div>
+            <div>
+              <div class="testi-name">Ibu Sri Rahayu</div>
+              <div class="testi-role">Pelanggan Rumah Tangga • Bawen</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Sering ambil paket sembako dan minyak buat stok warung kelontong. Harganya bersaing dan timbangannya selalu pas."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">BP</div>
+            <div>
+              <div class="testi-name">Mas Budi Santoso</div>
+              <div class="testi-role">Reseller & Pemilik Warung • Samban</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Admin ramah dan fast respon pas jam kerja. Paket hematnya bantu banget ngatur uang belanja bulanan keluarga."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">AN</div>
+            <div>
+              <div class="testi-name">Mbak Ani Kusuma</div>
+              <div class="testi-role">Pelanggan Tetap • Ambarawa</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOKASI, JAM OPERASIONAL & KONTAK ================= -->
+  <section class="section" id="kontak">
+    <div class="container">
+      <div class="contact-box">
+        <div>
+          <span class="section-eyebrow">Lokasi & Operasional</span>
+          <h2 class="section-title" style="margin-bottom: 8px;">Kunjungi atau Hubungi KDKMP Samban Bawen</h2>
+          <p class="section-desc">Melayani pembelian langsung di tempat maupun pengiriman ke wilayah Bawen dan sekitarnya.</p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <strong>Alamat Toko / Tempat Produksi</strong>
+                <span>Jl. Ponco-setiko, Dusun Samban, Bawen, Semarang</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <strong>Jam Operasional</strong>
+                <span>Senin - Jumat, 08.00 - 16.00 WIB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-cta-card">
+          <h3>Butuh Stok Grosir atau Info Cepat?</h3>
+          <p>Hubungi admin kami melalui WhatsApp untuk cek stok harian, harga reseller, dan estimasi ongkos kirim.</p>
+
+          <a
+            href="https://wa.me/6281234567890?text=Halo%20Admin%20KDKMP%20Samban%20Bawen%2C%20saya%20ingin%20konsultasi%20pesanan%20kebutuhan%20pokok."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-white-wa"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            Hubungi Admin via WhatsApp
+          </a>
+
+          <div class="social-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              Instagram
+            </a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+              </svg>
+              TikTok
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container">
+      <p><strong>KDKMP Samban Bawen</strong> — Jl. Ponco-setiko, Dusun Samban, Bawen, Semarang</p>
+      <p style="margin-top: 4px;">© <span id="yearNow"></span> KDKMP Samban Bawen. Katalog Resmi UMKM Kebutuhan Pokok Rumah Tangga.</p>
+    </div>
+  </footer>
+
+  <!-- ================= FLOATING CART BAR ================= -->
+  <div class="floating-cart-bar" id="floatingCartBar" role="status" aria-live="polite">
+    <div class="floating-info">
+      <small id="floatingCartSummary">Lihat Pesanan (0 item)</small>
+      <strong id="floatingCartTotal">Total Rp 0</strong>
+    </div>
+    <button class="btn-open-cart" id="openCartFromBarBtn">
+      Lihat Keranjang &rarr;
+    </button>
+  </div>
+
+  <!-- ================= CART DRAWER ================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang Pesanan">
+    <div class="drawer-header">
+      <h2>Keranjang Pesanan</h2>
+      <button class="btn-close-drawer" id="closeDrawerBtn" aria-label="Tutup Keranjang">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody">
+      <!-- Diisi otomatis oleh JavaScript -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="summary-row">
+        <span>Total Perkiraan Belanja</span>
+        <strong id="drawerTotalPrice">Rp 0</strong>
+      </div>
+      <button class="btn-checkout-wa" id="checkoutWaBtn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        Kirim Pesanan ke WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast">Produk ditambahkan ke keranjang</div>
+
+  <!-- ================= SCRIPT INTERAKTIF ================= -->
+  <script>
+    const WA_PHONE = "6281234567890";
+
+    // Data Produk KDKMP Samban Bawen
+    const PRODUCTS = [
+      {
+        id: "beras-5kg",
+        name: "Beras Premium Pulen (5 Kg)",
+        desc: "Beras putih bersih pilihan, pulen alami tanpa pemutih dan pengawet.",
+        price: 74000,
+        unit: "/ karung 5kg",
+        badge: "Terlaris",
+        badgeClass: "",
+        categories: ["Semua", "Terlaris", "Kemasan Reguler"],
+        svg: `
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M36 24C42 15 78 15 84 24L90 34H30L36 24Z" fill="#D32F2F"/>
+            <rect x="24" y="32" width="72" height="74" rx="14" fill="#FFFFFF" stroke="#D32F2F" stroke-width="4"/>
+            <rect x="34" y="50" width="52" height="34" rx="8" fill="#FEF2F2"/>
+            <text x="60" y="66" text-anchor="middle" fill="#B71C1C" font-size="11" font-weight="800" font-family="sans-serif">BERAS</text>
+            <text x="60" y="79" text-anchor="middle" fill="#1F2937" font-size="10" font-weight="700" font-family="sans-serif">5 KG</text>
+          </svg>
+        `
+      },
+      {
+        id: "minyak-2l",
+        name: "Minyak Goreng Jernih (2 Liter)",
+        desc: "Minyak kelapa sawit berkualitas, jernih dan hemat untuk masakan harian.",
+        price: 35500,
+        unit: "/ pouch 2L",
+        badge: "Terlaris",
+        badgeClass: "",
+        categories: ["Semua", "Terlaris", "Kemasan Reguler"],
+        svg: `
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="46" y="16" width="28" height="14" rx="4" fill="#B45309"/>
+            <path d="M34 32H86L92 98C92 103 88 106 83 106H37C32 106 28 103 28 98L34 32Z" fill="#FCD34D" stroke="#D97706" stroke-width="4"/>
+            <rect x="38" y="52" width="44" height="32" rx="7" fill="#FFFFFF"/>
+            <text x="60" y="68" text-anchor="middle" fill="#B45309" font-size="10" font-weight="800" font-family="sans-serif">MINYAK</text>
+            <text x="60" y="80" text-anchor="middle" fill="#1F2937" font-size="10" font-weight="700" font-family="sans-serif">2 LITER</text>
+          </svg>
+        `
+      },
+      {
+        id: "gula-1kg",
+        name: "Gula Pasir Kristal Putih (1 Kg)",
+        desc: "Gula tebu manis alami, butiran bersih dan higienis untuk minuman & kue.",
+        price: 17500,
+        unit: "/ pack 1kg",
+        badge: "Baru",
+        badgeClass: "badge-baru",
+        categories: ["Semua", "Kemasan Reguler"],
+        svg: `
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="28" y="22" width="64" height="82" rx="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="4"/>
+            <rect x="28" y="22" width="64" height="18" rx="6" fill="#D32F2F"/>
+            <circle cx="60" cy="68" r="22" fill="#FEF2F2"/>
+            <text x="60" y="67" text-anchor="middle" fill="#D32F2F" font-size="11" font-weight="800" font-family="sans-serif">GULA</text>
+            <text x="60" y="80" text-anchor="middle" fill="#1F2937" font-size="10" font-weight="700" font-family="sans-serif">1 KG</text>
+          </svg>
+        `
+      },
+      {
+        id: "telur-1kg",
+        name: "Telur Ayam Negeri Segar (1 Kg)",
+        desc: "Telur segar pilihan langsung dari peternak sekitar Bawen, isi ±16 butir.",
+        price: 28000,
+        unit: "/ kg",
+        badge: "Terlaris",
+        badgeClass: "",
+        categories: ["Semua", "Terlaris", "Kemasan Reguler"],
+        svg: `
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="52" width="84" height="44" rx="10" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="3"/>
+            <ellipse cx="40" cy="50" rx="14" ry="18" fill="#FDBA74" stroke="#EA580C" stroke-width="3"/>
+            <ellipse cx="60" cy="46" rx="14" ry="18" fill="#FED7AA" stroke="#EA580C" stroke-width="3"/>
+            <ellipse cx="80" cy="50" rx="14" ry="18" fill="#FDBA74" stroke="#EA580C" stroke-width="3"/>
+            <rect x="34" y="70" width="52" height="18" rx="5" fill="#D32F2F"/>
+            <text x="60" y="82" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800" font-family="sans-serif">TELUR 1KG</text>
+          </svg>
+        `
+      },
+      {
+        id: "paket-keluarga",
+        name: "Paket Sembako Hemat Keluarga",
+        desc: "Isi lengkap: Beras 5kg, Minyak 2L, Gula 1kg, dan Kecap Manis. Hemat Rp12rb!",
+        price: 135000,
+        unit: "/ paket",
+        badge: "Terlaris",
+        badgeClass: "",
+        categories: ["Semua", "Terlaris", "Paket Hemat"],
+        svg: `
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="42" width="80" height="62" rx="10" fill="#D32F2F"/>
+            <rect x="16" y="34" width="88" height="16" rx="6" fill="#B71C1C"/>
+            <rect x="52" y="34" width="16" height="70" fill="#FDE68A"/>
+            <rect x="28" y="60" width="64" height="26" rx="6" fill="#FFFFFF"/>
+            <text x="60" y="77" text-anchor="middle" fill="#B71C1C" font-size="10" font-weight="800" font-family="sans-serif">SEMBAKO</text>
+          </svg>
+        `
+      },
+      {
+        id: "paket-reseller",
+        name: "Paket Kulakan Warung & Reseller",
+        desc: "Isi 5 pouch Minyak 1L + 5 Kg Gula Pasir. Harga khusus untung maksimal.",
+        price: 172000,
+        unit: "/ paket grosir",
+        badge: "Hemat",
+        badgeClass: "badge-hemat",
+        categories: ["Semua", "Paket Hemat"],
+        svg: `
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="38" width="54" height="64" rx="8" fill="#FFFFFF" stroke="#D32F2F" stroke-width="3.5"/>
+            <rect x="48" y="26" width="54" height="64" rx="8" fill="#FEF2F2" stroke="#D97706" stroke-width="3.5"/>
+            <rect x="56" y="46" width="38" height="24" rx="5" fill="#D97706"/>
+            <text x="75" y="62" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800" font-family="sans-serif">GROSIR</text>
+          </svg>
+        `
+      },
+      {
+        id: "tepung-1kg",
+        name: "Tepung Terigu Serbaguna (1 Kg)",
+        desc: "Tepung halus protein sedang, pas untuk gorengan renyah dan aneka kue.",
+        price: 13000,
+        unit: "/ pack 1kg",
+        badge: "Baru",
+        badgeClass: "badge-baru",
+        categories: ["Semua", "Kemasan Reguler"],
+        svg: `
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="28" y="22" width="64" height="82" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="4"/>
+            <rect x="38" y="46" width="44" height="34" rx="8" fill="#FFFFFF"/>
+            <text x="60" y="62" text-anchor="middle" fill="#B45309" font-size="10" font-weight="800" font-family="sans-serif">TEPUNG</text>
+            <text x="60" y="74" text-anchor="middle" fill="#1F2937" font-size="9.5" font-weight="700" font-family="sans-serif">1 KG</text>
+          </svg>
+        `
+      },
+      {
+        id: "paket-dapur",
+        name: "Paket Dapur Komplit Harian",
+        desc: "Berisi Telur 1kg, Gula Pasir 1kg, Tepung 1kg, dan Garam Beryodium.",
+        price: 65000,
+        unit: "/ paket",
+        badge: "Hemat",
+        badgeClass: "badge-hemat",
+        categories: ["Semua", "Paket Hemat"],
+        svg: `
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 46H98L90 98H30L22 46Z" fill="#FEF2F2" stroke="#D32F2F" stroke-width="4"/>
+            <path d="M40 46C40 30 80 30 80 46" stroke="#D32F2F" stroke-width="4" stroke-linecap="round"/>
+            <rect x="38" y="62" width="44" height="22" rx="6" fill="#D32F2F"/>
+            <text x="60" y="76" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="800" font-family="sans-serif">KOMPLIT</text>
+          </svg>
+        `
+      },
+      {
+        id: "paket-seduh",
+        name: "Paket Kopi Bubuk & Teh Sedap",
+        desc: "Kopi tubruk wangi khas Nusantara & teh melati untuk sajian santai keluarga.",
+        price: 24000,
+        unit: "/ paket",
+        badge: "Baru",
+        badgeClass: "badge-baru",
+        categories: ["Semua", "Paket Hemat"],
+        svg: `
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="24" y="34" width="38" height="64" rx="8" fill="#451A03"/>
+            <rect x="58" y="28" width="38" height="70" rx="8" fill="#15803D"/>
+            <text x="43" y="70" text-anchor="middle" fill="#FDE68A" font-size="9.5" font-weight="800" font-family="sans-serif">KOPI</text>
+            <text x="77" y="68" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800" font-family="sans-serif">TEH</text>
+          </svg>
+        `
+      }
+    ];
+
+    // State Aplikasi
+    let activeCategory = "Semua";
+    let cart = [];
+
+    try {
+      const savedCart = localStorage.getItem("kdkmp_cart_v1");
+      if (savedCart) cart = JSON.parse(savedCart);
+    } catch (e) {
+      cart = [];
+    }
+
+    // Referensi DOM
+    const productGrid = document.getElementById("productGrid");
+    const filterTabs = document.querySelectorAll(".filter-tab");
+    const navCartBtn = document.getElementById("navCartBtn");
+    const navCartBadge = document.getElementById("navCartBadge");
+    const floatingCartBar = document.getElementById("floatingCartBar");
+    const floatingCartSummary = document.getElementById("floatingCartSummary");
+    const floatingCartTotal = document.getElementById("floatingCartTotal");
+    const openCartFromBarBtn = document.getElementById("openCartFromBarBtn");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+    const drawerBody = document.getElementById("drawerBody");
+    const drawerTotalPrice = document.getElementById("drawerTotalPrice");
+    const checkoutWaBtn = document.getElementById("checkoutWaBtn");
+    const toastEl = document.getElementById("toast");
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileNavPanel = document.getElementById("mobileNavPanel");
+
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+    // Format Rupiah
+    function formatRupiah(angka) {
+      return "Rp " + Number(angka).toLocaleString("id-ID");
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem("kdkmp_cart_v1", JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2200);
+    }
+
+    // Render Produk sesuai kategori
+    function renderProducts() {
+      const filtered = PRODUCTS.filter((p) => p.categories.includes(activeCategory));
+
+      productGrid.innerHTML = filtered
+        .map((product) => {
+          const directMessage = encodeURIComponent(
+            `Halo Admin KDKMP Samban Bawen, saya ingin pesan produk berikut:\n- ${product.name} (${formatRupiah(product.price)})\n\nMohon info ketersediaan & pengirimannya. Terima kasih.`
+          );
+          const directWaUrl = `https://wa.me/${WA_PHONE}?text=${directMessage}`;
+
+          return `
+            <article class="product-card">
+              <div class="product-thumb">
+                <span class="product-badge ${product.badgeClass}">${product.badge}</span>
+                ${product.svg}
+              </div>
+              <div class="product-body">
+                <h3 class="product-title">${product.name}</h3>
+                <p class="product-desc">${product.desc}</p>
+                <div class="product-price">
+                  ${formatRupiah(product.price)} <span>${product.unit}</span>
+                </div>
+                <div class="product-actions">
+                  <button class="btn-add-cart" data-id="${product.id}">
+                    + Tambah ke Keranjang
+                  </button>
+                  <a
+                    href="${directWaUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-direct-wa"
+                  >
+                    Pesan Langsung
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      // Event listener tombol "+ Tambah ke Keranjang"
+      document.querySelectorAll(".btn-add-cart").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          addToCart(btn.dataset.id);
+        });
+      });
+    }
+
+    // Tambah produk ke keranjang
+    function addToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          qty: 1
+        });
+      }
+
+      saveCart();
+      updateCartUI();
+
+      // Animasi badge navbar
+      navCartBadge.classList.add("bump");
+      setTimeout(() => navCartBadge.classList.remove("bump"), 220);
+
+      showToast(`"${product.name}" ditambahkan`);
+    }
+
+    function updateQty(productId, delta) {
+      const idx = cart.findIndex((item) => item.id === productId);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+
+      saveCart();
+      updateCartUI();
+      renderDrawerContent();
+    }
+
+    function getCartStats() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      return { totalItems, totalPrice };
+    }
+
+    function updateCartUI() {
+      const { totalItems, totalPrice } = getCartStats();
+      navCartBadge.textContent = totalItems;
+      drawerTotalPrice.textContent = formatRupiah(totalPrice);
+      checkoutWaBtn.disabled = totalItems === 0;
+
+      if (totalItems > 0) {
+        floatingCartSummary.textContent = `Lihat Pesanan (${totalItems} item)`;
+        floatingCartTotal.textContent = `Total ${formatRupiah(totalPrice)}`;
+        floatingCartBar.classList.add("visible");
+      } else {
+        floatingCartBar.classList.remove("visible");
+      }
+    }
+
+    // Simpan nilai input sementara agar tidak hilang saat qty berubah
+    let formDraft = {
+      name: "",
+      address: "",
+      method: "Kirim Kurir"
+    };
+
+    function renderDrawerContent() {
+      if (cart.length === 0) {
+        drawerBody.innerHTML = `
+          <div class="cart-empty">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <p>Keranjang pesanan Anda masih kosong.<br/>Silakan pilih produk dari katalog.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const itemsHtml = cart
+        .map(
+          (item) => `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <div class="cart-item-title">${item.name}</div>
+              <div class="cart-item-price">${formatRupiah(item.price)} &times; ${item.qty} = ${formatRupiah(item.price * item.qty)}</div>
+            </div>
+            <div class="qty-control">
+              <button class="qty-btn" data-action="dec" data-id="${item.id}" aria-label="Kurangi jumlah">-</button>
+              <span class="qty-value">${item.qty}</span>
+              <button class="qty-btn" data-action="inc" data-id="${item.id}" aria-label="Tambah jumlah">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      drawerBody.innerHTML = `
+        <div class="cart-items">${itemsHtml}</div>
+
+        <div class="checkout-form">
+          <h3>Lengkapi Data Pemesan</h3>
+
+          <div class="form-group">
+            <label for="customerName">Nama Pemesan *</label>
+            <input type="text" id="customerName" class="form-control" placeholder="Contoh: Ibu Siti / Warung Pak Budi" value="${escapeHtml(formDraft.name)}" />
+          </div>
+
+          <div class="form-group">
+            <label>Metode Pengambilan *</label>
+            <div class="method-options">
+              <div>
+                <input type="radio" name="deliveryMethod" id="methodKurir" value="Kirim Kurir" class="method-radio" ${formDraft.method === "Kirim Kurir" ? "checked" : ""} />
+                <label for="methodKurir" class="method-label">Kirim Kurir</label>
+              </div>
+              <div>
+                <input type="radio" name="deliveryMethod" id="methodAmbil" value="Ambil di Tempat" class="method-radio" ${formDraft.method === "Ambil di Tempat" ? "checked" : ""} />
+                <label for="methodAmbil" class="method-label">Ambil di Tempat</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="customerAddress">Alamat Pengiriman / Catatan</label>
+            <textarea id="customerAddress" rows="3" class="form-control" placeholder="Tulis alamat lengkap (Dusun/RT/RW) atau catatan jam ambil...">${escapeHtml(formDraft.address)}</textarea>
+          </div>
+        </div>
+      `;
+
+      // Bind qty buttons
+      drawerBody.querySelectorAll(".qty-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const delta = btn.dataset.action === "inc" ? 1 : -1;
+          updateQty(btn.dataset.id, delta);
+        });
+      });
+
+      // Bind form draft inputs
+      const nameInput = document.getElementById("customerName");
+      const addressInput = document.getElementById("customerAddress");
+      const methodRadios = document.querySelectorAll('input[name="deliveryMethod"]');
+
+      nameInput.addEventListener("input", (e) => (formDraft.name = e.target.value));
+      addressInput.addEventListener("input", (e) => (formDraft.address = e.target.value));
+      methodRadios.forEach((radio) => {
+        radio.addEventListener("change", (e) => {
+          formDraft.method = e.target.value;
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function openCartDrawer() {
+      renderDrawerContent();
+      drawerBackdrop.classList.add("open");
+      cartDrawer.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCartDrawer() {
+      drawerBackdrop.classList.remove("open");
+      cartDrawer.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    // Checkout ke WhatsApp
+    checkoutWaBtn.addEventListener("click", () => {
+      if (cart.length === 0) return;
+
+      const nameInput = document.getElementById("customerName");
+      const addressInput = document.getElementById("customerAddress");
+      const selectedMethod = document.querySelector('input[name="deliveryMethod"]:checked');
+
+      const customerName = nameInput ? nameInput.value.trim() : "";
+      const customerAddress = addressInput ? addressInput.value.trim() : "";
+      const method = selectedMethod ? selectedMethod.value : "Kirim Kurir";
+
+      if (!customerName) {
+        alert("Mohon isi Nama Pemesan terlebih dahulu agar admin mudah menghubungi Anda.");
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      if (method === "Kirim Kurir" && !customerAddress) {
+        alert("Mohon isi Alamat Pengiriman untuk metode Kirim Kurir.");
+        if (addressInput) addressInput.focus();
+        return;
+      }
+
+      const { totalPrice } = getCartStats();
+      const itemsText = cart
+        .map(
+          (item, i) =>
+            `${i + 1}. ${item.name} (${item.qty}x) = ${formatRupiah(item.price * item.qty)}`
+        )
+        .join("\n");
+
+      const message = [
+        "*PESANAN BARU - KDKMP SAMBAN BAWEN*",
+        "--------------------------------",
+        "*Daftar Belanja:*",
+        itemsText,
+        "--------------------------------",
+        `*Total Perkiraan:* ${formatRupiah(totalPrice)}`,
+        "",
+        "*Data Pemesan:*",
+        `• Nama: ${customerName}`,
+        `• Metode: ${method}`,
+        `• Alamat/Catatan: ${customerAddress || "-"}`,
+        "",
+        "Mohon konfirmasi ketersediaan stok, ongkir, serta info pembayarannya. Terima kasih!"
+      ].join("\n");
+
+      const waUrl = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+
+    // Event Listener Tab Kategori
+    filterTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        filterTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeCategory = tab.dataset.category;
+        renderProducts();
+      });
+    });
+
+    // Drawer Events
+    navCartBtn.addEventListener("click", openCartDrawer);
+    openCartFromBarBtn.addEventListener("click", openCartDrawer);
+    closeDrawerBtn.addEventListener("click", closeCartDrawer);
+    drawerBackdrop.addEventListener("click", closeCartDrawer);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeCartDrawer();
+    });
+
+    // Mobile Menu Toggle
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileNavPanel.classList.toggle("open");
+    });
+    document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileNavPanel.classList.remove("open");
+      });
+    });
+
+    // Inisialisasi
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
